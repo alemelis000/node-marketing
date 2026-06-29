@@ -2,26 +2,44 @@
 
 Standalone marketing landing for **node.** — agent-readiness scan + email capture.
 
-Not part of the main `node` product repository.
+## Supabase (progetto `wlphveekodorxmobceep`)
+
+### 1. Applica migration
+
+**SQL Editor** (Dashboard → SQL): incolla ed esegui `supabase/migrations/001_leads.sql`
+
+Oppure con CLI (dopo `supabase login`):
+
+```bash
+npx supabase link --project-ref wlphveekodorxmobceep
+npx supabase db push
+```
+
+### 2. Environment variables
+
+| Variable | Dove | Note |
+|----------|------|------|
+| `NEXT_PUBLIC_SUPABASE_URL` | Vercel Production | `https://wlphveekodorxmobceep.supabase.co` |
+| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Vercel Production | publishable key (`sb_publishable_…`) |
+| `SUPABASE_SERVICE_ROLE_KEY` | Vercel Production | **secret** service_role (`sb_secret_…` o JWT) — obbligatorio per `/api/leads` |
+
+Local dev: copy `.env.production.example` → `.env.local` and fill keys.
+
+Production reference (gitignored): `.env.production.local`
+
+### 3. Vercel
+
+In **Project → Settings → Environment Variables → Production**, add all three Supabase vars.
+
+The API route `/api/leads` uses **service_role** only (server-side). RLS blocks direct client access.
 
 ## Run locally
 
 ```bash
 npm install
-cp .env.example .env.local
-# optional: Supabase + Resend for lead storage & notifications
+cp .env.production.example .env.local
+# fill SUPABASE_SERVICE_ROLE_KEY from Supabase Dashboard
 npm run dev
 ```
 
-Open http://localhost:3010
-
-## Database
-
-Apply `supabase/migrations/001_leads.sql` to your Supabase project (can be a separate project from production node.).
-
-## What it does
-
-1. User enters a domain
-2. `/api/scan` analyzes Schema.org, llms.txt, UCP, ACP, commerce/booking signals
-3. Shows gaps vs what node. provides
-4. User leaves email → `marketing_leads` table + optional Resend notification
+http://localhost:3010
