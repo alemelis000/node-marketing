@@ -16,7 +16,7 @@ export function NodeLogo({
   return (
     <div className={`inline-flex items-center gap-2 text-neutral-900 ${className}`}>
       <svg
-        className={`shrink-0 ${markClassName}`}
+        className={`shrink-0 text-neutral-900 ${markClassName}`}
         viewBox="0 0 16 16"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
@@ -24,8 +24,8 @@ export function NodeLogo({
         role={showWordmark ? undefined : "img"}
       >
         {!showWordmark && <title>node.</title>}
-        <circle cx="8" cy="8" r="6.25" stroke="currentColor" strokeWidth="1" />
-        <circle cx="8" cy="8" r="1.125" fill="currentColor" />
+        <circle cx="8" cy="8" r="6.25" stroke="#171717" strokeWidth="1.25" />
+        <circle cx="8" cy="8" r="1.25" fill="#171717" />
       </svg>
       {showWordmark && (
         <span className="text-sm font-medium tracking-tighter leading-none">node.</span>

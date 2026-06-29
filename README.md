@@ -23,15 +23,30 @@ npx supabase db push
 | `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Vercel Production | publishable key (`sb_publishable_…`) |
 | `SUPABASE_SERVICE_ROLE_KEY` | Vercel Production | **secret** service_role (`sb_secret_…` o JWT) — obbligatorio per `/api/leads` |
 
-Local dev: copy `.env.production.example` → `.env.local` and fill keys.
+**Non mettere secret in `.env.production.example`** — è il template su GitHub (valori vuoti).
 
-Production reference (gitignored): `.env.production.local`
+| File | Uso |
+|------|-----|
+| `.env.local` | `npm run dev` in locale |
+| `.env.production.local` | riferimento gitignored per Vercel |
+| Vercel → Environment Variables | produzione online |
 
 ### 3. Vercel
 
-In **Project → Settings → Environment Variables → Production**, add all three Supabase vars.
+Repo: [alemelis000/node-marketing](https://github.com/alemelis000/node-marketing) — push su `main` → deploy automatico.
+
+1. **Project → Settings → Environment Variables → Production** — tutte e 3 le variabili Supabase (vedi tabella sopra).
+2. Dopo ogni modifica alle env: **Deployments → ⋯ → Redeploy**.
+3. Verifica post-deploy:
+   - Landing carica logo + form scan
+   - `POST /api/scan` con `{ "url": "stripe.com" }` → `{ "ok": true, "score": … }`
+   - Invio email → riga in Supabase **Table Editor → `marketing_leads`**
 
 The API route `/api/leads` uses **service_role** only (server-side). RLS blocks direct client access.
+
+## Scan (cosa controlla)
+
+Read-only su homepage + path agentici pubblici: `/llms.txt`, `/.well-known/ucp|acp|node`, `/openapi.json`, `/robots.txt`, `/sitemap.xml`, anche su `agents.{dominio}`.
 
 ## Run locally
 

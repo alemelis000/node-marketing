@@ -5,7 +5,7 @@ export default function Home() {
   return (
     <div className="min-h-screen bg-white">
       <header className="mx-auto flex max-w-5xl items-center px-6 py-6">
-        <NodeLogo markClassName="h-5 w-5" />
+        <NodeLogo markClassName="h-6 w-6" />
       </header>
 
       <main className="mx-auto flex max-w-5xl flex-col items-center px-6 pb-24 pt-8 md:pt-16">

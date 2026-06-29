@@ -121,6 +121,11 @@ export function SiteAuditTool() {
             </div>
           </div>
 
+          <p className="text-[10px] leading-relaxed text-neutral-400">
+            Scan checks your public homepage plus standard agent paths (/llms.txt, /.well-known/*, robots.txt,
+            openapi.json) — read-only, no login. Results are heuristics, not a full crawl.
+          </p>
+
           <ul className="space-y-4">
             {result.gaps.map((gap) => (
               <li key={gap.id} className="space-y-2 border border-neutral-100 bg-neutral-50 p-4">
