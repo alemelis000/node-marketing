@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 16" fill="none">
+  <circle cx="8" cy="8" r="6.25" stroke="#171717" stroke-width="1"/>
+  <circle cx="8" cy="8" r="1.125" fill="#171717"/>
+  <text x="20" y="11.5" font-family="ui-monospace, monospace" font-size="10" font-weight="500" fill="#171717" letter-spacing="-0.04em">node.</text>
+</svg>

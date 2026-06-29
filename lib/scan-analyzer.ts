@@ -9,7 +9,7 @@ async function fetchText(url: string): Promise<string | null> {
     const res = await fetch(url, {
       signal: ctrl.signal,
       headers: {
-        "User-Agent": "node-marketing-scan/1.0 (+https://node.xyz)",
+        "User-Agent": "node-marketing-scan/1.0",
         Accept: "text/html,application/json,text/plain,*/*",
       },
       redirect: "follow",

@@ -1,19 +1,11 @@
-import { NodeMark } from "@/components/node-mark";
+import { NodeLogo } from "@/components/node-logo";
 import { SiteAuditTool } from "@/components/site-audit-tool";
 
 export default function Home() {
   return (
     <div className="min-h-screen bg-white">
-      <header className="mx-auto flex max-w-5xl items-center justify-between px-6 py-6">
-        <NodeMark />
-        <a
-          href="https://node.xyz"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="text-xs text-neutral-500 hover:text-neutral-900"
-        >
-          Product →
-        </a>
+      <header className="mx-auto flex max-w-5xl items-center px-6 py-6">
+        <NodeLogo markClassName="h-5 w-5" />
       </header>
 
       <main className="mx-auto flex max-w-5xl flex-col items-center px-6 pb-24 pt-8 md:pt-16">
@@ -50,10 +42,7 @@ export default function Home() {
       </main>
 
       <footer className="border-t border-neutral-100 py-8 text-center text-[10px] text-neutral-400">
-        node. marketing — independent from the product app ·{" "}
-        <a href="https://github.com/alemelis000/node-marketing" className="underline hover:text-neutral-600">
-          source
-        </a>
+        node. · agent-readiness scan · early access
       </footer>
     </div>
   );
