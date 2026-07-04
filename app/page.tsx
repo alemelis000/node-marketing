@@ -11,14 +11,14 @@ export default function Home() {
       <main className="mx-auto flex max-w-5xl flex-col items-center px-6 pb-24 pt-8 md:pt-16">
         <div className="w-full max-w-2xl space-y-8 text-center animate-fade-in">
           <p className="text-xs font-semibold uppercase tracking-widest text-neutral-400">
-            Agentic exposure for merchant sites
+            Free check for shops and business sites
           </p>
           <h1 className="text-4xl font-medium leading-[1.08] tracking-tighter text-neutral-900 md:text-5xl">
-            What can AI agents actually do on your site today?
+            Is your site ready for ChatGPT and Google AI?
           </h1>
           <p className="mx-auto max-w-lg text-sm leading-relaxed text-neutral-500 md:text-base">
-            Paste your domain. We scan Schema.org, UCP, ACP, exploration APIs, and booking — then show
-            what&apos;s missing and how <span className="text-neutral-900">node.</span> fixes it.
+            Paste your domain. We show what AI can read today, what&apos;s missing, and how{" "}
+            <span className="text-neutral-900">node.</span> helps you get found — no signup to scan.
           </p>
         </div>
 
@@ -28,9 +28,9 @@ export default function Home() {
 
         <section className="mt-24 grid w-full max-w-3xl gap-8 border-t border-neutral-100 pt-16 md:grid-cols-3">
           {[
-            { n: "01", t: "Scan", d: "Read-only check of what agents see — no signup required." },
-            { n: "02", t: "Gaps", d: "Concrete list: schema, feed, checkout, calendar booking." },
-            { n: "03", t: "Fix", d: "node. maps your site and exposes standard REST + UCP/ACP." },
+            { n: "01", t: "Scan", d: "We check your homepage and public AI files — free, no account." },
+            { n: "02", t: "Gaps", d: "Plain list: business info, products, checkout, booking, visitors." },
+            { n: "03", t: "Fix", d: "node. maps your site and turns it on for AI in one line of code." },
           ].map((s) => (
             <div key={s.n} className="space-y-2">
               <p className="font-mono text-[10px] text-neutral-400">{s.n}</p>
@@ -42,7 +42,7 @@ export default function Home() {
       </main>
 
       <footer className="border-t border-neutral-100 py-8 text-center text-[10px] text-neutral-400">
-        node. · agent-readiness scan · early access
+        node. · free AI readiness scan
       </footer>
     </div>
   );

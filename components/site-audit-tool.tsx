@@ -111,19 +111,19 @@ export function SiteAuditTool() {
         <div className="animate-fade-in space-y-6 border border-neutral-200 p-6">
           <div className="flex flex-wrap items-end justify-between gap-4 border-b border-neutral-100 pb-4">
             <div>
-              <p className="text-[10px] font-semibold uppercase tracking-widest text-neutral-400">Agent readiness</p>
+              <p className="text-[10px] font-semibold uppercase tracking-widest text-neutral-400">AI readiness</p>
               <h2 className="text-xl font-medium tracking-tight text-neutral-900">{result.domain}</h2>
               {result.pageTitle && <p className="text-xs text-neutral-500">{result.pageTitle}</p>}
             </div>
             <div className="text-right">
               <p className="text-3xl font-medium tabular-nums tracking-tighter">{result.score}%</p>
-              <p className="text-[10px] text-neutral-400">ready for AI agents</p>
+              <p className="text-[10px] text-neutral-400">ready for AI assistants</p>
             </div>
           </div>
 
           <p className="text-[10px] leading-relaxed text-neutral-400">
-            Scan checks your public homepage plus standard agent paths (/llms.txt, /.well-known/*, robots.txt,
-            openapi.json) — read-only, no login. Results are heuristics, not a full crawl.
+            We check your homepage and common AI discovery files (read-only, no login). Results are an
+            estimate — not a full site crawl.
           </p>
 
           <ul className="space-y-4">
@@ -180,7 +180,7 @@ export function SiteAuditTool() {
                   onChange={(e) => setNotifyMe(e.target.checked)}
                   className="h-3.5 w-3.5 border-neutral-300"
                 />
-                Yes — contact me when agentic exposure is available for {result.domain}
+                Yes — email me when node. can fix these gaps for {result.domain}
               </label>
             </form>
           ) : (

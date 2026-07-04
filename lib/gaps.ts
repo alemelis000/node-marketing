@@ -35,8 +35,8 @@ export interface ScanSignals {
 }
 
 function hostNote(host: "main" | "agents" | null): string {
-  if (host === "agents") return " (on agents subdomain)";
-  if (host === "main") return " (on apex/www)";
+  if (host === "agents") return " (on agents.yourdomain.com)";
+  if (host === "main") return " (on your main domain)";
   return "";
 }
 
@@ -65,80 +65,80 @@ export function buildGaps(signals: ScanSignals): GapItem[] {
   const gaps: GapItem[] = [
     {
       id: "schema",
-      title: "Structured data (Schema.org)",
+      title: "Business info for AI",
       status: schemaStatus,
       today: !signals.hasSchemaOrg
-        ? "No JSON-LD detected on the homepage — agents lack a reliable entity graph."
+        ? "No structured business data on the homepage — AI may guess wrong or skip you."
         : signals.hasRichSchema
-          ? `Found ${signals.schemaTypes.slice(0, 5).join(", ")} — useful baseline for agents.`
-          : `Only basic types (${signals.schemaTypes.slice(0, 3).join(", ") || "WebPage"}) — products/services may be invisible to agents.`,
-      withNode: "node. maps the site and injects live Schema.org + Wikidata anchors on every page.",
+          ? `Good start: we found ${signals.schemaTypes.slice(0, 5).join(", ")}.`
+          : `Only basic page info (${signals.schemaTypes.slice(0, 3).join(", ") || "WebPage"}) — products and services may be hard to find.`,
+      withNode: "We map your site and keep name, products, and prices accurate on every page.",
     },
     {
       id: "llms",
-      title: "llms.txt & agent discovery",
+      title: "AI discovery file (llms.txt)",
       status: llmsStatus,
       today: !signals.hasLlmsTxt
-        ? "No /llms.txt — agents have no machine-readable index of what your site can do."
+        ? "No llms.txt — many AI tools have no simple index of what your site offers."
         : signals.mentionsExplore && signals.mentionsCheckout
-          ? "llms.txt mentions exploration and commerce rails."
-          : "llms.txt exists but does not clearly document explore, checkout, or booking endpoints.",
-      withNode: "Dynamic llms.txt + /.well-known/node with explore, ACP, and booking endpoints.",
+          ? "llms.txt mentions shopping and site exploration."
+          : "llms.txt exists but doesn't clearly explain checkout or booking.",
+      withNode: "Auto-generated guide for AI: what you sell, how to browse, how to pay or book.",
     },
     {
       id: "explore",
-      title: "Site exploration API",
+      title: "Browse your site without scraping",
       status: exploreStatus,
       today: signals.hasOpenApi
-        ? "OpenAPI spec found — agents can discover read endpoints without HTML scraping."
+        ? "An API description exists — AI can read your catalog without parsing HTML."
         : signals.hasNodeDiscovery
-          ? `node. discovery manifest detected${hostNote(signals.nodeDiscoveryHost)}.`
+          ? `A node. discovery file is live${hostNote(signals.nodeDiscoveryHost)}.`
           : signals.hasExploreApi
-            ? "llms.txt hints at APIs, but no OpenAPI or node discovery manifest was verified."
-            : "No OpenAPI or explore manifest — agents must scrape HTML (slow, brittle, often blocked).",
-      withNode: "GET /api/v1/explore — overview, sections, catalog, search (read-only REST).",
+            ? "Hints of an API, but nothing we could verify end-to-end."
+            : "No browse API — AI must read HTML page by page (slow and often blocked).",
+      withNode: "Search products, list pages, and read your catalog through a simple API.",
     },
     {
       id: "ucp",
-      title: "UCP commerce manifest",
+      title: "Google-style AI shopping hooks",
       status: ucpStatus,
       today: signals.hasUcp
-        ? `UCP manifest live${hostNote(signals.ucpHost)}.`
-        : "No /.well-known/ucp — Google/Shopify agentic commerce cannot discover capabilities.",
-      withNode: "node. publishes /.well-known/ucp with dev.ucp.shopping.* + REST transports.",
+        ? `Shopping manifest found${hostNote(signals.ucpHost)}.`
+        : "Missing — Google and partner AI shopping may not know what you sell.",
+      withNode: "We publish the standard shopping manifest so AI commerce can find you.",
     },
     {
       id: "acp",
-      title: "ACP checkout discovery",
+      title: "ChatGPT / Stripe checkout hooks",
       status: acpStatus,
       today: signals.hasAcp
-        ? `ACP discovery live${hostNote(signals.acpHost)}${signals.acpHasFeedHints ? " with feed/checkout hints." : " — verify product feed + delegated checkout."}`
-        : "No /.well-known/acp — ChatGPT/Stripe ACP agents cannot discover feed or checkout.",
-      withNode: "ACP feed + prepare/complete checkout on your Stripe (delegated payment).",
+        ? `Checkout manifest found${hostNote(signals.acpHost)}${signals.acpHasFeedHints ? " with product hints." : " — check that products and payment are wired up."}`
+        : "Missing — ChatGPT shopping may not be able to checkout on your site.",
+      withNode: "Product feed + checkout on your Stripe account (you keep the money).",
     },
   ];
 
   if (signals.hasProductSignals) {
     gaps.push({
       id: "feed",
-      title: "Agentic product feed",
+      title: "Product list for AI",
       status: signals.hasAcp && signals.acpHasFeedHints ? "partial" : signals.hasAcp ? "partial" : "missing",
       today: signals.hasAcp && signals.acpHasFeedHints
-        ? "ACP manifest references catalog/feed — agents may discover products."
-        : "Products appear on the site but no agent-indexable feed was verified.",
-      withNode: "GET /api/v1/feed — catalog structured for ChatGPT Commerce and similar agents.",
+        ? "Checkout manifest mentions products — partial coverage."
+        : "You sell online but we didn't find a product feed AI can use.",
+      withNode: "Live product catalog formatted for AI shopping assistants.",
     });
   }
 
   if (signals.hasBookingSignals || signals.hasCalendlyLink) {
     gaps.push({
       id: "booking",
-      title: "Calendar booking for agents",
+      title: "Book appointments via AI",
       status: signals.hasCalendlyLink ? "partial" : "missing",
       today: signals.hasCalendlyLink
-        ? "Calendly (or similar) linked for humans — no agent booking API detected."
-        : "Booking UI detected but agents cannot reserve slots via a standard API.",
-      withNode: "POST /api/v1/booking on your Google Calendar or Calendly (OAuth, not ACP).",
+        ? "Calendly (or similar) works for humans — AI can't book slots yet."
+        : "Booking pages exist but AI can't reserve a time automatically.",
+      withNode: "Bookings land on your Google Calendar or Calendly.",
     });
   }
 
@@ -147,27 +147,27 @@ export function buildGaps(signals: ScanSignals): GapItem[] {
 
   gaps.push({
     id: "observe",
-    title: "AI traffic observability",
+    title: "See who visits from AI",
     status: observeStatus,
     today:
       signals.robotsAllowsAiBots === false
-        ? "robots.txt blocks some AI crawlers — you may miss agent traffic entirely."
+        ? "robots.txt blocks some AI crawlers — you may never know they tried."
         : signals.robotsAllowsAiBots === null
-          ? "Mixed robots rules for AI bots — visibility into agent traffic is unlikely."
-          : "No beacon or proxy logging — you cannot see which AI agents visit or cite your site.",
-    withNode: "Proxy + beacon logs agent traffic; dashboard shows citations and usage.",
+          ? "Unclear robots rules for AI bots."
+          : "No tracking — you can't see when ChatGPT or Perplexity read your site.",
+    withNode: "Dashboard: which AI visited, when, and how often you're mentioned.",
   });
 
   if (signals.hasSitemap) {
     gaps.push({
       id: "crawl",
-      title: "Crawlability baseline",
+      title: "Basic SEO for crawlers",
       status: signals.hasCanonical && signals.hasOpenGraph ? "ok" : "partial",
       today:
         signals.hasCanonical && signals.hasOpenGraph
-          ? "sitemap.xml, canonical, and Open Graph present — good HTML crawl baseline."
-          : "sitemap.xml found — add canonical + Open Graph for richer agent previews.",
-      withNode: "node. adds structured surfaces beyond HTML so agents skip blind crawling.",
+          ? "Sitemap, canonical URLs, and social previews look good."
+          : "Sitemap found — add canonical tags and social previews for richer AI snippets.",
+      withNode: "Plus structured data so AI doesn't rely on HTML alone.",
     });
   }
 

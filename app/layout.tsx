@@ -10,9 +10,9 @@ const robotoMono = Roboto_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "node. — See what AI agents can't do on your site",
+  title: "node. — Is your site ready for ChatGPT?",
   description:
-    "Free agent-readiness scan. Discover gaps in Schema.org, UCP, ACP, and booking — and how node. fixes them.",
+    "Free scan: see what AI can read on your site, what's missing, and how node. helps you get found and sell.",
   icons: {
     icon: [{ url: "/logo.svg", type: "image/svg+xml" }],
     apple: [{ url: "/logo.svg", type: "image/svg+xml" }],
